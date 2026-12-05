@@ -1,38 +1,253 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css" type="text/css"/>
-   <!--<link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap" rel="stylesheet">--> 
-    <title>Ciacho</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Matura Biologia 2027 — Pakiet 1 (Beta)</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --card: #161a22;
+      --border: #262c38;
+      --text: #e6ebf5;
+      --muted: #98a2b3;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --badge-bg: rgba(56, 189, 248, 0.12);
+      --warn-bg: rgba(245, 158, 11, 0.10);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fcd34d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top, #182030 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.6;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 640px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--badge-bg);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .meta-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 20px;
+      background: var(--accent);
+      color: #07121a;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 10px;
+      transition: background 0.18s ease, transform 0.12s ease;
+      margin-bottom: 10px;
+    }
+
+    .download-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .download-btn:active {
+      transform: translateY(0);
+    }
+
+    .file-info {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .steps {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+    }
+
+    .steps h2 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .steps ol {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .steps li {
+      margin-bottom: 8px;
+    }
+
+    .steps strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .steps a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .steps a:hover {
+      text-decoration: underline;
+    }
+
+    .note {
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 13.5px;
+    }
+
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 520px) {
+      .card {
+        padding: 26px 20px;
+      }
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <p>Ciacho</p>
-    </header>
-    <nav>
-        <button>Oferta</button>
-        <div class="kontakt">
-            <p class="boldzik">nr.tel:</p>
-            <p>123 456 749</p>
-            <p class="boldzik">e-mail:</p>
-            <p>ulubiony.nauczyciel@gmail.com</p>
-        </div>
-    </nav>
-    <div class="content">
-        <img src="birthday-cake-svgrepo-com.svg" alt="ciasto.svg">
+  <main class="card">
+    <span class="badge">Wersja testowa v1.0-beta</span>
+    <h1>Matura Biologia 2027 — Pakiet 1</h1>
+    <p class="subtitle">
+      Kompletna baza wiedzy do Obsidiana zgodna 1:1 z Podstawą Programową CKE 2027 (działy I–IV: Chemizm życia, Komórka, Energia i metabolizm, Podziały komórkowe).
+    </p>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <span class="meta-value">21 lekcji</span>
+        <span class="meta-label">45 pojęć + 4 treningi CKE</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-value">50 / 50</span>
+        <span class="meta-label">wymagań CKE 2027</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-value">Plug &amp; Play</span>
+        <span class="meta-label">panel i 50/50 wbudowane</span>
+      </div>
     </div>
+
+    <a
+      class="download-btn"
+      href="./Biologia2027_pakiet-01_Starter.zip"
+      download="Biologia2027_pakiet-01_Starter.zip"
+    >
+      Pobierz Pakiet 1 (Starter.zip)
+    </a>
+    <div class="file-info">Biologia2027_pakiet-01_Starter.zip &middot; ~217 KB &middot; Obsidian Vault</div>
+
+    <section class="steps">
+      <h2>Jak uruchomić w 60 sekund</h2>
+      <ol>
+        <li>Pobierz i zainstaluj darmowy program <a href="https://obsidian.md" target="_blank" rel="noopener noreferrer">Obsidian</a> (jeśli jeszcze go nie masz).</li>
+        <li>Rozpakuj pobrany plik ZIP — powstanie folder <strong>Matura_Biologia_2027_pakiet-01</strong>.</li>
+        <li>W Obsidianie wybierz <strong>Otwórz folder jako skarbiec (Open folder as vault)</strong> i wskaż ten rozpakowany folder.</li>
+        <li>Przy pierwszym uruchomieniu kliknij <strong>Ufaj autorowi i włącz wtyczki (Trust author and enable plugins)</strong>.</li>
+      </ol>
+
+      <div class="note">
+        <strong>Wskazówka:</strong> Wszystkie funkcje (panel postępu, 3-stanowe odhaczanie 50/50, filtry i powiększanie schematów) są już wbudowane w paczkę — niczego nie trzeba pobierać z internetu.
+      </div>
+    </section>
+
     <footer>
-        <ul>
-            <li>
-                <p class="boldzik">Ja:</p>
-                <p>Filip Skwarek</p>
-            </li>
-        </ul>
+      Pakiet testowy &middot; Matura Biologia 2027 (CKE poziom rozszerzony)
     </footer>
+  </main>
 </body>
 </html>
